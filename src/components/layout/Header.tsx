@@ -17,7 +17,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 bg-background/85 backdrop-blur-md">
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <HomeLink className="inline-flex min-h-11 items-center font-heading text-lg font-bold tracking-tight text-text hover:text-accent">
+        <HomeLink className="inline-flex min-h-11 items-center font-heading text-base font-bold tracking-tight whitespace-nowrap text-text hover:text-accent sm:text-lg">
           {site.name}
         </HomeLink>
 

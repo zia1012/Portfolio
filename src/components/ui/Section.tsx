@@ -23,26 +23,31 @@ export function Section({ id, title, children, wide = false, large = false }: Se
     <section
       id={id}
       aria-labelledby={headingId}
-      className="scroll-mt-20 px-4 py-16 sm:px-6 md:py-24 lg:min-h-[80svh]"
+      className="scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16 md:py-24 lg:min-h-[80svh]"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="flex items-baseline gap-4 sm:gap-5">
+        <div className="flex items-baseline gap-3 sm:gap-5">
           {index ? (
-            <span aria-hidden="true" className="shrink-0 font-mono text-2xl text-accent tabular-nums">
+            <span
+              aria-hidden="true"
+              className="shrink-0 font-mono text-xl text-accent tabular-nums sm:text-2xl"
+            >
               {index}
             </span>
           ) : null}
           <h2
             id={headingId}
             className={`text-halo min-w-0 font-bold tracking-tight break-words ${
-              large ? "text-5xl leading-none sm:text-6xl lg:text-7xl" : "text-4xl sm:text-5xl"
+              large
+                ? "text-4xl leading-none sm:text-6xl lg:text-7xl"
+                : "text-3xl sm:text-4xl md:text-5xl"
             }`}
           >
             {title}
           </h2>
         </div>
-        <span aria-hidden="true" className="section-rule mt-5" />
-        <div className={wide ? "mt-10" : "mt-10 max-w-2xl"}>{children}</div>
+        <span aria-hidden="true" className="section-rule mt-4 sm:mt-5" />
+        <div className={wide ? "mt-8 sm:mt-10" : "mt-8 max-w-2xl sm:mt-10"}>{children}</div>
       </div>
     </section>
   );

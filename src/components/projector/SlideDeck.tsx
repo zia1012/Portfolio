@@ -32,7 +32,7 @@ const SWIPE_MIN_PX = 50;
 const noopSubscribe = () => () => {};
 
 const controlClass =
-  "inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-border px-3 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent";
+  "inline-flex h-11 min-w-11 shrink-0 sm:h-9 sm:min-w-9 items-center justify-center gap-1.5 rounded-full border border-border px-3 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent";
 
 /**
  * Slide state and controls for the projector screen. Every slide is server-rendered;
@@ -174,13 +174,14 @@ export function SlideDeck({ title, slides, backLink }: SlideDeckProps) {
                 {slides.map((slide, i) => {
                   const active = i === index;
                   return (
-                    // 28×36px hit area; never below the 24px WCAG 2.2 AA minimum (2.5.8).
+                    // 28×44px hit area on phones (28×36px from sm); never below the 24px
+                    // WCAG 2.2 AA minimum (2.5.8).
                     <li key={i} className="flex w-7 min-w-6">
                       <button
                         type="button"
                         aria-label={t.goTo(i + 1, slide.name)}
                         aria-current={active ? "true" : undefined}
-                        className="group inline-flex h-9 w-full items-center justify-center rounded-full"
+                        className="group inline-flex h-11 w-full sm:h-9 items-center justify-center rounded-full"
                         onClick={() => goTo(i)}
                       >
                         <span

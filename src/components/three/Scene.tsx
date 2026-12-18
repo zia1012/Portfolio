@@ -16,10 +16,19 @@ function subscribeVisibility(callback: () => void) {
   return () => document.removeEventListener("visibilitychange", callback);
 }
 
+function isNarrow(): boolean {
+  return window.innerWidth < 768;
+}
+
 function pickParticleCount(): number {
-  const narrow = window.innerWidth < 768;
+  if (isNarrow()) return 600;
   const lowCore = (navigator.hardwareConcurrency ?? 8) <= 4;
-  return narrow || lowCore ? 900 : 2500;
+  return lowCore ? 900 : 2500;
+}
+
+/** Phones render at 1x: high-DPR screens would otherwise draw 2.25x the pixels every frame. */
+function pickDpr(): number | [number, number] {
+  return isNarrow() ? 1 : [1, 1.5];
 }
 
 /** Tells the boot overlay the scene has drawn once (marked after that frame is rendered). */
@@ -37,6 +46,7 @@ function FirstFrame() {
 export default function Scene() {
   const chapter = useRef(0);
   const [particleCount] = useState(pickParticleCount);
+  const [dpr] = useState(pickDpr);
   const hidden = useSyncExternalStore(subscribeVisibility, () => document.hidden, () => false);
   const colors = useThemeColors();
   const [scrim] = useState(createScrimUniforms);
@@ -58,7 +68,7 @@ export default function Scene() {
 
   return (
     <Canvas
-      dpr={[1, 1.5]}
+      dpr={dpr}
       frameloop={hidden ? "never" : "always"}
       camera={{ position: [0, 0, 6], fov: 40 }}
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}

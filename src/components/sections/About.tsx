@@ -35,13 +35,15 @@ export function About() {
   const stats = buildStats();
   return (
     <Section id="about" title={navLabel("about")}>
-      <div className="max-w-prose space-y-5 text-lg leading-relaxed text-text-muted">
+      <div className="max-w-prose space-y-5 text-base leading-relaxed text-text-muted sm:text-lg">
         {visibleItems(site.about).map((paragraph, index) => (
           // Index keys: content strings as keys would be serialised into the RSC payload.
           <p
             key={index}
             className={
-              index === 0 ? "font-heading text-2xl leading-snug text-text sm:text-3xl" : undefined
+              index === 0
+                ? "font-heading text-xl leading-snug text-text sm:text-2xl md:text-3xl"
+                : undefined
             }
           >
             <Copy text={paragraph} />
@@ -49,7 +51,7 @@ export function About() {
         ))}
       </div>
       {stats.length > 0 && (
-        <dl className="mt-12 grid max-w-3xl grid-cols-3 gap-4 sm:gap-8">
+        <dl className="mt-10 grid max-w-3xl grid-cols-3 gap-3 sm:mt-12 sm:gap-8">
           {stats.map((stat, index) => (
             // dt must come before dd in HTML; flex-col-reverse shows the number first.
             <div key={index} className="flex min-w-0 flex-col-reverse justify-end border-t border-border pt-4">

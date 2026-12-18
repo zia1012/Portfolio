@@ -20,7 +20,7 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="top-heading"
-      className="relative flex scroll-mt-20 items-center px-4 py-16 sm:px-6 md:min-h-[calc(100svh-4rem)] md:py-24"
+      className="relative flex scroll-mt-20 items-center px-4 py-12 sm:px-6 sm:py-16 md:min-h-[calc(100svh-4rem)] md:py-24"
     >
       <div className="mx-auto w-full max-w-6xl">
         {/* Typing: role + location stay under ~700ms so the h1 (likely LCP) starts early. */}
@@ -63,20 +63,20 @@ export function Hero() {
             ) : null}
           </h1>
           {hasCopy(site.tagline) ? (
-            <p className="mt-8 max-w-[36rem] font-heading text-xl text-text sm:text-2xl">
+            <p className="mt-6 max-w-[36rem] font-heading text-lg text-text sm:mt-8 sm:text-2xl">
               <TypeLine speed={30} maxMs={600}>
                 <Copy text={site.tagline} />
               </TypeLine>
             </p>
           ) : null}
           {hasCopy(site.heroIntro) ? (
-            <p className="mt-4 max-w-[36rem] text-lg leading-relaxed text-text-muted">
+            <p className="mt-3 max-w-[36rem] text-base leading-relaxed text-text-muted sm:mt-4 sm:text-lg">
               <TypeLine speed={12} maxMs={1350}>
                 <Copy text={site.heroIntro} />
               </TypeLine>
             </p>
           ) : null}
-          <div className="type-reveal mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <div className="type-reveal mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 sm:mt-10">
             <ButtonLink href={site.primaryCta.href}>{site.primaryCta.label}</ButtonLink>
             <a
               href={site.secondaryCta.href}

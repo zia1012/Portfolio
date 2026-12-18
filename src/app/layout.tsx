@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { site } from "@/content/site";
 import { getSiteUrl } from "@/lib/seo";
@@ -42,6 +42,16 @@ export const metadata: Metadata = {
     ...(siteUrl ? { images: [site.seo.ogImage] } : {}),
   },
   ...(siteUrl ? { metadataBase: siteUrl, alternates: { canonical: "/" } } : {}),
+};
+
+// Browser UI colour on phones: the --background token of each theme (globals.css).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4ede4" },
+    { media: "(prefers-color-scheme: dark)", color: "#1a120d" },
+  ],
 };
 
 // Runs before first paint: stored choice wins, otherwise follow the OS setting. The second

@@ -229,7 +229,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         backLink={
           <Link
             href="/#projects"
-            className="inline-flex h-9 items-center gap-1.5 text-sm font-medium whitespace-nowrap text-accent underline-offset-4 hover:underline"
+            className="inline-flex h-11 items-center sm:h-9 gap-1.5 text-sm font-medium whitespace-nowrap text-accent underline-offset-4 hover:underline"
           >
             <span aria-hidden="true">←</span> {labels.back}
           </Link>

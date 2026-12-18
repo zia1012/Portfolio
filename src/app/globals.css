@@ -470,7 +470,8 @@ body:has(.projector-room) > header {
     --weight-space: 1.75rem;
     --weight-h: 0.75rem;
     --weight-bottom: 1rem;
-    /* Gap above the control bar: 0.25rem + 36px controls ≈ 40px; the screen gets the rest. */
+    /* Gap above the control bar: 0.25rem + 36px controls (44px on phones); the screen gets
+       the rest. */
     --controls-gap: 0.25rem;
     --room-pad: 1rem;
     /* Resolved here, in the dark scope, so the screen parts can use them. */
